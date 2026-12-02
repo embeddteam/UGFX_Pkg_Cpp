@@ -130,3 +130,28 @@ CTest собирает три отдельных приложения с тес�
 и пользовательский `gfxconf.h`. Если опустить `CPM_FILE`, те же проекты
 проверят подключение через `add_subdirectory`. С CMake 3.16 запустите
 `ctest -C Debug --output-on-failure` из каталога `build-check`.
+
+## Релизы
+
+При открытии или обновлении pull request и при push в `master` GitHub Actions
+собирает ZIP с исходниками, проверяет SHA-256 и запускает все три профиля
+CTest из распакованного архива.
+
+Чтобы опубликовать релиз, укажите новую версию в корневом файле `VERSION`
+в формате `x.y.z`, отправьте изменения на GitHub и запустите
+**Actions → Release → Run workflow** для нужной ветки. Для предварительного
+выпуска включите `prerelease`. После успешных тестов workflow создаст GitHub
+Release с тегом `v<версия>` и приложит `UGFX_v<версия>.zip` и
+`UGFX_v<версия>.zip.sha256`.
+
+Чтобы подключить опубликованный пакет через CPM.cmake, замените `SOURCE_DIR`
+в примере выше на `URL` и `URL_HASH`. Для версии `0.1.0` это выглядит так
+(подставьте первые 64 шестнадцатеричных символа из файла `.zip.sha256`):
+
+```cmake
+CPMAddPackage(
+    NAME mir-gui
+    URL "https://github.com/embeddteam/UGFX_Pkg_Cpp/releases/download/v0.1.0/UGFX_v0.1.0.zip"
+    URL_HASH "SHA256=<хеш из UGFX_v0.1.0.zip.sha256>"
+    OPTIONS "MIR_GUI_OS freertos")
+```

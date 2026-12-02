@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(mir-gui VERSION 0.1.0 LANGUAGES C)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" MIR_GUI_VERSION)
+project(mir-gui VERSION "${MIR_GUI_VERSION}" LANGUAGES C)
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/mir-gui-options.cmake")
 

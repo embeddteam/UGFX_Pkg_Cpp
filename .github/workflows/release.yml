@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: Mark the GitHub release as a pre-release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package and test
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+      name: ${{ steps.package.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create source package and checksum
+        id: package
+        shell: bash
+        run: |
+          version=$(cat VERSION)
+          if ! [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error file=VERSION::Expected a version in x.y.z format"
+            exit 1
+          fi
+          name="UGFX_v$version"
+          mkdir dist
+          git archive --format=zip --prefix="$name/" --output="dist/$name.zip" HEAD -- \
+            CMakeLists.txt VERSION README.md cmake UGFX UGFX_GuiApp tests
+          (cd dist && sha256sum "$name.zip" > "$name.zip.sha256")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Build and run consumers from the release archive
+        env:
+          NAME: ${{ steps.package.outputs.name }}
+        run: |
+          cd dist
+          sha256sum --check "$NAME.zip.sha256"
+          unzip -q "$NAME.zip" -d "$RUNNER_TEMP"
+          cmake -S "$RUNNER_TEMP/$NAME" -B "$RUNNER_TEMP/build" -DMIR_GUI_BUILD_TESTS=ON
+          ctest --test-dir "$RUNNER_TEMP/build" -C Debug --output-on-failure --no-tests=error
+
+      - name: Save tested release files
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    if: github.event_name == 'workflow_dispatch'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.package.outputs.name }}
+          path: dist
+
+      - name: Create tag and release
+        working-directory: dist
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.package.outputs.version }}
+          NAME: ${{ needs.package.outputs.name }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          sha256sum --check "$NAME.zip.sha256"
+          args=(--target "$GITHUB_SHA" --title "UGFX v$VERSION" --generate-notes)
+          if [[ "$PRERELEASE" == "true" ]]; then
+            args+=(--prerelease)
+          fi
+          gh release create "v$VERSION" "$NAME.zip" "$NAME.zip.sha256" "${args[@]}"
