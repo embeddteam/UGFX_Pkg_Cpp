@@ -49,8 +49,8 @@ extern "C" {
 #define GFXON		(-1)
 
 // gfxconf.h is the user's project configuration for the GFX system.
-#ifdef MIR_GUI_CONFIG_HEADER
-    #include MIR_GUI_CONFIG_HEADER
+#ifdef UGFX_GUI_CONFIG_HEADER
+    #include UGFX_GUI_CONFIG_HEADER
 #else
     #include "gfxconf.h"
 #endif

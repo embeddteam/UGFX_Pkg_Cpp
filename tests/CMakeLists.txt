@@ -7,7 +7,7 @@ foreach(profile IN ITEMS widgets core custom)
             list(APPEND build_options "-DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}")
         endif()
     endif()
-    add_test(NAME mir_gui.consumer.${profile}
+    add_test(NAME ugfx_gui.consumer.${profile}
         COMMAND "${CMAKE_CTEST_COMMAND}" --build-and-test
             "${CMAKE_CURRENT_SOURCE_DIR}/consumer" "${CMAKE_CURRENT_BINARY_DIR}/${profile}"
             --build-generator "${CMAKE_GENERATOR}"

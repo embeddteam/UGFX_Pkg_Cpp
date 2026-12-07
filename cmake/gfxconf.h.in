@@ -25,13 +25,13 @@
 // GOS - One of these must be defined, preferably in your Makefile       //
 ///////////////////////////////////////////////////////////////////////////
 #ifndef APPLICATION_EMULATOR
-#define @MIR_GUI_OS_DEFINE@                          TRUE
+#define @UGFX_GUI_OS_DEFINE@                          TRUE
 #else
 #define GFX_USE_OS_WIN32                             TRUE
 #endif
 
 // Options that (should where relevant) apply to all operating systems
-    #define GFX_OS_HEAP_SIZE                           @MIR_GUI_HEAP_SIZE@
+    #define GFX_OS_HEAP_SIZE                           @UGFX_GUI_HEAP_SIZE@
     #define GFX_OS_NO_INIT                             TRUE
     #define GFX_OS_INIT_NO_WARNING                     TRUE
 
@@ -43,47 +43,47 @@
 
 #define GDISP_NEED_TIMERFLUSH                        10
 #define GDISP_NEED_CLIP                              TRUE
-#define GDISP_NEED_TEXT                              @MIR_GUI_ENABLE_TEXT_VAL@
-#define GDISP_NEED_UTF8                              @MIR_GUI_ENABLE_UTF8_VAL@
-#define GDISP_NEED_IMAGE                             @MIR_GUI_ENABLE_IMAGES_VAL@
-@MIR_GUI_IMAGE_DECODERS@
-#define GDISP_NEED_MULTITHREAD                       @MIR_GUI_ENABLE_MULTITHREAD_VAL@
+#define GDISP_NEED_TEXT                              @UGFX_GUI_ENABLE_TEXT_VAL@
+#define GDISP_NEED_UTF8                              @UGFX_GUI_ENABLE_UTF8_VAL@
+#define GDISP_NEED_IMAGE                             @UGFX_GUI_ENABLE_IMAGES_VAL@
+@UGFX_GUI_IMAGE_DECODERS@
+#define GDISP_NEED_MULTITHREAD                       @UGFX_GUI_ENABLE_MULTITHREAD_VAL@
 
-// Built-in fonts, selected with MIR_GUI_FONTS.
-#define GDISP_INCLUDE_FONT_UI1                       @MIR_GUI_FONT_UI1_VAL@
-#define GDISP_INCLUDE_FONT_UI2                       @MIR_GUI_FONT_UI2_VAL@
-#define GDISP_INCLUDE_FONT_LARGENUMBERS              @MIR_GUI_FONT_LARGENUMBERS_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS10              @MIR_GUI_FONT_DEJAVUSANS10_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS12              @MIR_GUI_FONT_DEJAVUSANS12_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS16              @MIR_GUI_FONT_DEJAVUSANS16_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS20              @MIR_GUI_FONT_DEJAVUSANS20_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS24              @MIR_GUI_FONT_DEJAVUSANS24_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS32              @MIR_GUI_FONT_DEJAVUSANS32_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANSBOLD12          @MIR_GUI_FONT_DEJAVUSANSBOLD12_VAL@
-#define GDISP_INCLUDE_FONT_FIXED_10X20               @MIR_GUI_FONT_FIXED_10X20_VAL@
-#define GDISP_INCLUDE_FONT_FIXED_7X14                @MIR_GUI_FONT_FIXED_7X14_VAL@
-#define GDISP_INCLUDE_FONT_FIXED_5X8                 @MIR_GUI_FONT_FIXED_5X8_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS12_AA           @MIR_GUI_FONT_DEJAVUSANS12_AA_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS16_AA           @MIR_GUI_FONT_DEJAVUSANS16_AA_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS20_AA           @MIR_GUI_FONT_DEJAVUSANS20_AA_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS24_AA           @MIR_GUI_FONT_DEJAVUSANS24_AA_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANS32_AA           @MIR_GUI_FONT_DEJAVUSANS32_AA_VAL@
-#define GDISP_INCLUDE_FONT_DEJAVUSANSBOLD12_AA       @MIR_GUI_FONT_DEJAVUSANSBOLD12_AA_VAL@
+// Built-in fonts, selected with UGFX_GUI_FONTS.
+#define GDISP_INCLUDE_FONT_UI1                       @UGFX_GUI_FONT_UI1_VAL@
+#define GDISP_INCLUDE_FONT_UI2                       @UGFX_GUI_FONT_UI2_VAL@
+#define GDISP_INCLUDE_FONT_LARGENUMBERS              @UGFX_GUI_FONT_LARGENUMBERS_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS10              @UGFX_GUI_FONT_DEJAVUSANS10_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS12              @UGFX_GUI_FONT_DEJAVUSANS12_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS16              @UGFX_GUI_FONT_DEJAVUSANS16_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS20              @UGFX_GUI_FONT_DEJAVUSANS20_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS24              @UGFX_GUI_FONT_DEJAVUSANS24_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS32              @UGFX_GUI_FONT_DEJAVUSANS32_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANSBOLD12          @UGFX_GUI_FONT_DEJAVUSANSBOLD12_VAL@
+#define GDISP_INCLUDE_FONT_FIXED_10X20               @UGFX_GUI_FONT_FIXED_10X20_VAL@
+#define GDISP_INCLUDE_FONT_FIXED_7X14                @UGFX_GUI_FONT_FIXED_7X14_VAL@
+#define GDISP_INCLUDE_FONT_FIXED_5X8                 @UGFX_GUI_FONT_FIXED_5X8_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS12_AA           @UGFX_GUI_FONT_DEJAVUSANS12_AA_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS16_AA           @UGFX_GUI_FONT_DEJAVUSANS16_AA_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS20_AA           @UGFX_GUI_FONT_DEJAVUSANS20_AA_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS24_AA           @UGFX_GUI_FONT_DEJAVUSANS24_AA_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANS32_AA           @UGFX_GUI_FONT_DEJAVUSANS32_AA_VAL@
+#define GDISP_INCLUDE_FONT_DEJAVUSANSBOLD12_AA       @UGFX_GUI_FONT_DEJAVUSANSBOLD12_AA_VAL@
 
-#define GDISP_INCLUDE_USER_FONTS                     @MIR_GUI_ENABLE_USER_FONTS_VAL@
+#define GDISP_INCLUDE_USER_FONTS                     @UGFX_GUI_ENABLE_USER_FONTS_VAL@
 
 #define GDISP_NEED_STARTUP_LOGO                      TRUE
 
-/* Pixel format: overridable with MIR_GUI_PIXELFORMAT. */
-@MIR_GUI_PIXELFORMAT_LINE@
+/* Pixel format: overridable with UGFX_GUI_PIXELFORMAT. */
+@UGFX_GUI_PIXELFORMAT_LINE@
 
 
 ///////////////////////////////////////////////////////////////////////////
 // GWIN                                                                  //
 ///////////////////////////////////////////////////////////////////////////
-#define GFX_USE_GWIN                                 @MIR_GUI_GFX_USE_GWIN_VAL@
+#define GFX_USE_GWIN                                 @UGFX_GUI_GFX_USE_GWIN_VAL@
 
-@MIR_GUI_GWIN_WIDGETS_BLOCK@
+@UGFX_GUI_GWIN_WIDGETS_BLOCK@
 #ifdef APPLICATION_EMULATOR
     #define GWIN_NEED_BUTTON                         TRUE
 #endif
@@ -130,8 +130,8 @@
 ///////////////////////////////////////////////////////////////////////////
 // GFILE                                                                 //
 ///////////////////////////////////////////////////////////////////////////
-#define GFX_USE_GFILE                                @MIR_GUI_ENABLE_IMAGES_VAL@
-#define GFILE_NEED_MEMFS                             @MIR_GUI_ENABLE_IMAGES_VAL@
+#define GFX_USE_GFILE                                @UGFX_GUI_ENABLE_IMAGES_VAL@
+#define GFILE_NEED_MEMFS                             @UGFX_GUI_ENABLE_IMAGES_VAL@
 
 
 ///////////////////////////////////////////////////////////////////////////
